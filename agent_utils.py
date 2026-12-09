@@ -10,10 +10,10 @@ def parse_tool_call(text):
     (it may be inside ```json fences).
     Return (name, arguments), or None if the text has no JSON object."""
     start = text.find("{")
-    end = text.find("}")
-    if start == -1 or end == -1:
+    if start == -1:
         return None
-    data = json.loads(text[start:end + 1])
+    # AI-assisted (master prompt, Task 4 bug 1); awaiting personal review.
+    data, _ = json.JSONDecoder().raw_decode(text[start:])
     return data["name"], data.get("arguments", {})
 
 

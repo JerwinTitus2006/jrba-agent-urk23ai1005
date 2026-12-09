@@ -41,3 +41,9 @@ def test_should_stop_at_max_steps():
 
 
 # ---- my own tests below ----
+
+# AI-assisted (master prompt, Task 4 bug 1); awaiting personal review.
+def test_parse_nested_tool_call():
+    text = 'Action: {"name": "get_order", "arguments": {"order_id": "KTS1004"}}'
+    assert agent_utils.parse_tool_call(text) == ("get_order", {"order_id": "KTS1004"})
+    assert agent_utils.parse_tool_call("Nothing to call") is None
