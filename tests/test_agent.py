@@ -58,3 +58,9 @@ def test_trim_preserves_system_and_limit():
 # AI-assisted (master prompt, Task 4 bug 3); awaiting personal review.
 def test_should_stop_when_tool_calls_missing():
     assert agent_utils.should_stop(2, 6, {"content": "Hello"}) is True
+
+# AI-assisted (master prompt, Task 4 bug 4); awaiting personal review.
+def test_should_stop_boundary_and_before():
+    response = {"tool_calls": [{"name": "get_order"}]}
+    assert agent_utils.should_stop(5, 6, response) is False
+    assert agent_utils.should_stop(6, 6, response) is True

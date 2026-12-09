@@ -34,7 +34,8 @@ def should_stop(step, max_steps, response):
     # AI-assisted (master prompt, Task 4 bug 3); awaiting personal review.
     if not response.get("tool_calls"):
         return True
-    return step > max_steps
+    # AI-assisted (master prompt, Task 4 bug 4); awaiting personal review.
+    return step >= max_steps
 
 
 def is_repeated_call(previous, current):
