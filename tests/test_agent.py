@@ -71,3 +71,9 @@ def test_repeated_call_compares_arguments():
     different = {"name": "get_order", "arguments": {"order_id": "KTS1013"}}
     assert not agent_utils.is_repeated_call(first, different)
     assert agent_utils.is_repeated_call(first, first)
+
+# AI-assisted (master prompt, Task 4 bug 6); awaiting personal review.
+def test_estimate_tokens_rounds_up():
+    assert agent_utils.estimate_tokens("") == 0
+    assert agent_utils.estimate_tokens("abcd") == 1
+    assert agent_utils.estimate_tokens("abcde") == 2
