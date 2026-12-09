@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# JRBA local outputs and source attachments
+.venv/
+out/
+JRBA_Section2_AI_Agent_Developer.pdf
+JRBA_AGENT_Starter_Pack.zip
+
