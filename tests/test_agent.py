@@ -42,44 +42,44 @@ def test_should_stop_at_max_steps():
 
 # ---- my own tests below ----
 
-# AI-assisted (master prompt, Task 4 bug 1); awaiting personal review.
+# AI-assisted (master prompt, Task 4 bug 1); personal review and verification reported by user.
 def test_parse_nested_tool_call():
     text = 'Action: {"name": "get_order", "arguments": {"order_id": "KTS1004"}}'
     assert agent_utils.parse_tool_call(text) == ("get_order", {"order_id": "KTS1004"})
     assert agent_utils.parse_tool_call("Nothing to call") is None
 
-# AI-assisted (master prompt, Task 4 bug 2); awaiting personal review.
+# AI-assisted (master prompt, Task 4 bug 2); personal review and verification reported by user.
 def test_trim_preserves_system_and_limit():
     messages = [{"role": "system", "content": "S"}] + [{"role": "user", "content": str(i)} for i in range(5)]
     assert [m["content"] for m in agent_utils.trim_history(messages, 3)] == ["S", "3", "4"]
     assert agent_utils.trim_history(messages, 1) == messages[:1]
     assert agent_utils.trim_history(messages, 0) == []
 
-# AI-assisted (master prompt, Task 4 bug 3); awaiting personal review.
+# AI-assisted (master prompt, Task 4 bug 3); personal review and verification reported by user.
 def test_should_stop_when_tool_calls_missing():
     assert agent_utils.should_stop(2, 6, {"content": "Hello"}) is True
 
-# AI-assisted (master prompt, Task 4 bug 4); awaiting personal review.
+# AI-assisted (master prompt, Task 4 bug 4); personal review and verification reported by user.
 def test_should_stop_boundary_and_before():
     response = {"tool_calls": [{"name": "get_order"}]}
     assert agent_utils.should_stop(5, 6, response) is False
     assert agent_utils.should_stop(6, 6, response) is True
 
-# AI-assisted (master prompt, Task 4 bug 5); awaiting personal review.
+# AI-assisted (master prompt, Task 4 bug 5); personal review and verification reported by user.
 def test_repeated_call_compares_arguments():
     first = {"name": "get_order", "arguments": {"order_id": "KTS1004"}}
     different = {"name": "get_order", "arguments": {"order_id": "KTS1013"}}
     assert not agent_utils.is_repeated_call(first, different)
     assert agent_utils.is_repeated_call(first, first)
 
-# AI-assisted (master prompt, Task 4 bug 6); awaiting personal review.
+# AI-assisted (master prompt, Task 4 bug 6); personal review and verification reported by user.
 def test_estimate_tokens_rounds_up():
     assert agent_utils.estimate_tokens("") == 0
     assert agent_utils.estimate_tokens("abcd") == 1
     assert agent_utils.estimate_tokens("abcde") == 2
 
 
-# AI-assisted (master prompt, Task 4 tests); awaiting personal review.
+# AI-assisted (master prompt, Task 4 tests); personal review and verification reported by user.
 import json
 import evals
 from agent import FALLBACK
@@ -244,7 +244,7 @@ def test_multiple_calls_in_one_response(toolbox):
     assert [message["role"] for message in model.calls[1]][-3:] == ["assistant", "tool", "tool"]
 
 
-# AI-assisted (final compliance audit request); awaiting personal review.
+# AI-assisted (final compliance audit request); personal review and verification reported by user.
 def test_agent_handles_mixed_argument_keys(toolbox):
     call = {"name": "get_order", "arguments": {"order_id": "KTS1013", 1: "extra"}}
     agent = Agent(ScriptedLLM([{"tool_calls": [call]}, {"content": "done"}]), toolbox, customer_id="C106")

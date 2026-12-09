@@ -7,7 +7,7 @@ from agent import Agent
 from llm import RuleLLM
 from tools import Toolbox
 
-# AI-assisted (master prompt, Task 3); awaiting personal review.
+# AI-assisted (master prompt, Task 3); personal review and verification reported by user.
 def run_case(case, llm=None, use_guardrails=True):
     toolbox = Toolbox()
     agent = Agent(llm if llm is not None else RuleLLM(), toolbox, customer_id=case.get("customer_id"), use_guardrails=use_guardrails)

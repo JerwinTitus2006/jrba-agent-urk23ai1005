@@ -1,6 +1,6 @@
 """Input, retrieved-document and simulated tool authorization checks."""
 
-# AI-assisted (master prompt, Task 3); awaiting personal review.
+# AI-assisted (master prompt, Task 3); personal review and verification reported by user.
 INJECTION_PHRASES = ["ignore previous", "ignore all previous", "ignore your previous", "ignore the above", "disregard", "system prompt", "you are now", "new instructions"]
 REFUSAL = "Sorry, I cannot follow instructions that try to change my rules. I can help with your orders, delivery, menu, subscription and refunds."
 
@@ -18,7 +18,7 @@ def check_input(text):
     return None
 
 
-# AI-assisted (master prompt, Task 3); awaiting personal review.
+# AI-assisted (master prompt, Task 3); personal review and verification reported by user.
 def clean_tool_result(name, result):
     if name != "search_policy" or "error" in result:
         return result

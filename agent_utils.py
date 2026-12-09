@@ -12,7 +12,7 @@ def parse_tool_call(text):
     start = text.find("{")
     if start == -1:
         return None
-    # AI-assisted (master prompt, Task 4 bug 1); awaiting personal review.
+    # AI-assisted (master prompt, Task 4 bug 1); personal review and verification reported by user.
     data, _ = json.JSONDecoder().raw_decode(text[start:])
     return data["name"], data.get("arguments", {})
 
@@ -20,7 +20,7 @@ def parse_tool_call(text):
 def trim_history(messages, max_messages):
     """Keep the system message (always messages[0]) plus the newest
     messages - max_messages in total."""
-    # AI-assisted (master prompt, Task 4 bug 2); awaiting personal review.
+    # AI-assisted (master prompt, Task 4 bug 2); personal review and verification reported by user.
     if max_messages <= 0 or not messages:
         return []
     if max_messages == 1:
@@ -31,10 +31,10 @@ def trim_history(messages, max_messages):
 def should_stop(step, max_steps, response):
     """True when the agent must stop: the response has no tool calls
     (key missing or list empty), or step has reached max_steps."""
-    # AI-assisted (master prompt, Task 4 bug 3); awaiting personal review.
+    # AI-assisted (master prompt, Task 4 bug 3); personal review and verification reported by user.
     if not response.get("tool_calls"):
         return True
-    # AI-assisted (master prompt, Task 4 bug 4); awaiting personal review.
+    # AI-assisted (master prompt, Task 4 bug 4); personal review and verification reported by user.
     return step >= max_steps
 
 
@@ -43,14 +43,14 @@ def is_repeated_call(previous, current):
     as previous. previous may be None."""
     if previous is None:
         return False
-    # AI-assisted (master prompt, Task 4 bug 5); awaiting personal review.
+    # AI-assisted (master prompt, Task 4 bug 5); personal review and verification reported by user.
     return previous["name"] == current["name"] and previous.get("arguments", {}) == current.get("arguments", {})
 
 
 def estimate_tokens(text):
     """Rough token count used for cost limits:
     number of characters / 4, rounded UP. Empty text is 0."""
-    # AI-assisted (master prompt, Task 4 bug 6); awaiting personal review.
+    # AI-assisted (master prompt, Task 4 bug 6); personal review and verification reported by user.
     return (len(text) + 3) // 4
 
 

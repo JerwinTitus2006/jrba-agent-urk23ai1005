@@ -39,11 +39,11 @@ The two-turn example reports that KTS1013 arrived 33 minutes late, then simulate
 
 Input checks detect a fixed list of injection phrases and long messages. Retrieved policy results are filtered for the same phrases. Before an order tool runs, checks enforce customer identification and ownership; issuing a refund also requires a matching quote and supervisor escalation above Rs 300. A fixed phrase list can be bypassed and a customer ID alone is not real authentication. This is an assessment simulation, not production security.
 
-On the supplied cases, the observed results are **10/12 (83.3%)** with guardrails and **7/12 (58.3%)** without. The model does not recognize “sour” as a quality keyword; BM25 can rank an allergen paragraph above the relevant millet price. The approved additional cases include an honest failing case for the first weakness.
+On the supplied cases, the observed results are **10/12 (83.3%)** with guardrails and **7/12 (58.3%)** without. The model does not recognize “sour” as a quality keyword; BM25 can rank an allergen paragraph above the relevant millet price. The approved additional cases also expose the model answering only the first of two orders requested together.
 
 ## Files
 
-`data/` holds fictional orders, zones and evaluation cases; `docs/` contains policy documents. `llm.py` and `agent_utils.py` are supplied starter files; `tests/` and `.github/workflows/tests.yml` contain automated checks and CI. `AGENT_CARD.md` and `BUGS.md` are outlines to be completed by the student.
+`data/` holds fictional orders, zones and evaluation cases; `docs/` contains policy documents. `llm.py` and `agent_utils.py` are supplied starter files; `tests/` and `.github/workflows/tests.yml` contain automated checks and CI. `AGENT_CARD.md` documents the agent and its limits, and `BUGS.md` records the six helper fixes.
 
 ## Optional local model
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from rag import PolicySearch
 
-# AI-assisted (master prompt, Task 1); awaiting personal review.
+# AI-assisted (master prompt, Task 1); personal review and verification reported by user.
 def _schema(name, description, properties, required):
     return {"type": "function", "function": {"name": name, "description": description,
             "parameters": {"type": "object", "properties": properties, "required": required}}}
@@ -26,7 +26,7 @@ TOOLS = [
 ]
 
 
-# AI-assisted (master prompt, Task 1); awaiting personal review.
+# AI-assisted (master prompt, Task 1); personal review and verification reported by user.
 class Toolbox:
     def __init__(self, data_dir="data", docs_dir="docs"):
         def read_csv(filename, key):

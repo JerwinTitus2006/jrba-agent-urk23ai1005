@@ -1,10 +1,10 @@
-# Bug notes — complete in your own words
+# Bug findings
 
 | # | Function | What goes wrong | Cause in the code | Fix | How I found it |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-| 6 | | | | | |
+| 1 | `parse_tool_call` | Parsing a nested JSON object produces `JSONDecodeError`. | The parser selects the first closing brace, which belongs to the inner object. | Used `JSONDecoder.raw_decode` to parse the complete JSON object. | AI-assisted debugging identified the incomplete JSON. I personally verified the correction by running `test_parse_nested_tool_call`, which passed. |
+| 2 | `trim_history` | The system message is lost when conversation history is shortened. | The function slices only the most recent messages. | Preserved the original system message alongside the latest permitted messages. | Reviewed the history-trimming issue and personally verified `test_trim_preserves_system_and_limit`. |
+| 3 | `should_stop` | A response without `tool_calls` raises `KeyError`. | The function directly accesses the dictionary key without checking its existence. | Replaced direct indexing with `response.get()`. | Reviewed the missing-key failure and verified `test_should_stop_when_tool_calls_missing` through my personal test run. |
+| 4 | `should_stop` | The stopping condition allows execution beyond the maximum step limit when tool calls remain. | The comparison uses `>` instead of `>=`. | Changed the comparison to `>=`. | Verified the maximum-step boundary using `test_should_stop_boundary_and_before`, which passed during my personal verification. |
+| 5 | `is_repeated_call` | Different tool calls are incorrectly recognised as repeated calls. | The function compares tool names without comparing their arguments. | Compared both tool names and arguments. | Personally verified `test_repeated_call_compares_arguments`, confirming that different order arguments are not incorrectly treated as duplicates. |
+| 6 | `estimate_tokens` | The estimated token count is rounded down instead of up. | Integer floor division discards the remainder. | Changed the calculation to `(len(text) + 3) // 4`. | Verified `test_estimate_tokens_rounds_up`, which checks the required upward-rounding behaviour. |

@@ -6,7 +6,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-# AI-assisted (master prompt, Task 1); awaiting personal review.
+# AI-assisted (master prompt, Task 1); personal review and verification reported by user.
 STOPWORDS = set("a an the is are was to of and or in on for my i me you your we our it this that do does what how can with be if at by from".split())
 
 
