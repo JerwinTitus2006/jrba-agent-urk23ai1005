@@ -47,3 +47,10 @@ def test_parse_nested_tool_call():
     text = 'Action: {"name": "get_order", "arguments": {"order_id": "KTS1004"}}'
     assert agent_utils.parse_tool_call(text) == ("get_order", {"order_id": "KTS1004"})
     assert agent_utils.parse_tool_call("Nothing to call") is None
+
+# AI-assisted (master prompt, Task 4 bug 2); awaiting personal review.
+def test_trim_preserves_system_and_limit():
+    messages = [{"role": "system", "content": "S"}] + [{"role": "user", "content": str(i)} for i in range(5)]
+    assert [m["content"] for m in agent_utils.trim_history(messages, 3)] == ["S", "3", "4"]
+    assert agent_utils.trim_history(messages, 1) == messages[:1]
+    assert agent_utils.trim_history(messages, 0) == []

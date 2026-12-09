@@ -20,7 +20,12 @@ def parse_tool_call(text):
 def trim_history(messages, max_messages):
     """Keep the system message (always messages[0]) plus the newest
     messages - max_messages in total."""
-    return messages[-max_messages:]
+    # AI-assisted (master prompt, Task 4 bug 2); awaiting personal review.
+    if max_messages <= 0 or not messages:
+        return []
+    if max_messages == 1:
+        return messages[:1]
+    return messages[:1] + messages[1:][-(max_messages - 1):]
 
 
 def should_stop(step, max_steps, response):
