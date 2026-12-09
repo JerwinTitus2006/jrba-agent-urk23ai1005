@@ -54,3 +54,7 @@ def test_trim_preserves_system_and_limit():
     assert [m["content"] for m in agent_utils.trim_history(messages, 3)] == ["S", "3", "4"]
     assert agent_utils.trim_history(messages, 1) == messages[:1]
     assert agent_utils.trim_history(messages, 0) == []
+
+# AI-assisted (master prompt, Task 4 bug 3); awaiting personal review.
+def test_should_stop_when_tool_calls_missing():
+    assert agent_utils.should_stop(2, 6, {"content": "Hello"}) is True
