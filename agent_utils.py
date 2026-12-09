@@ -43,7 +43,8 @@ def is_repeated_call(previous, current):
     as previous. previous may be None."""
     if previous is None:
         return False
-    return previous["name"] == current["name"]
+    # AI-assisted (master prompt, Task 4 bug 5); awaiting personal review.
+    return previous["name"] == current["name"] and previous.get("arguments", {}) == current.get("arguments", {})
 
 
 def estimate_tokens(text):

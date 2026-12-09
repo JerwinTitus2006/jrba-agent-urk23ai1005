@@ -64,3 +64,10 @@ def test_should_stop_boundary_and_before():
     response = {"tool_calls": [{"name": "get_order"}]}
     assert agent_utils.should_stop(5, 6, response) is False
     assert agent_utils.should_stop(6, 6, response) is True
+
+# AI-assisted (master prompt, Task 4 bug 5); awaiting personal review.
+def test_repeated_call_compares_arguments():
+    first = {"name": "get_order", "arguments": {"order_id": "KTS1004"}}
+    different = {"name": "get_order", "arguments": {"order_id": "KTS1013"}}
+    assert not agent_utils.is_repeated_call(first, different)
+    assert agent_utils.is_repeated_call(first, first)
