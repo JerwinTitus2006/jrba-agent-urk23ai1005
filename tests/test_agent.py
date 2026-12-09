@@ -234,6 +234,16 @@ def test_multiple_tool_calls_and_memory(toolbox):
     assert agent.state["refund_quotes"]["KTS1013"] == 55
 
 
+def test_multiple_calls_in_one_response(toolbox):
+    calls = [{"name": "check_pincode", "arguments": {"pincode": pin}} for pin in ("641041", "641035")]
+    model = ScriptedLLM([{"tool_calls": calls}, {"content": "done"}])
+    agent = Agent(model, toolbox)
+    result = agent.ask("check both")
+    assert result["steps"] == 2
+    assert result["tools_used"] == ["check_pincode", "check_pincode"]
+    assert [message["role"] for message in model.calls[1]][-3:] == ["assistant", "tool", "tool"]
+
+
 def test_phone_redaction():
     assert agent_utils.redact_phone("Call 9876543210 or 044-2345678") == "Call XXXXXX3210 or 044-2345678"
 
