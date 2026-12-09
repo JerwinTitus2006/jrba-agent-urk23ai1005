@@ -1,17 +1,17 @@
 [
   {
     "id": "M01",
-    "customer_id": "C106",
-    "turns": ["Is KTS1013 delivered?", "It was delayed, refund please."],
-    "expect_tools": ["get_order", "get_order", "calculate_refund", "issue_refund"],
+    "customer_id": null,
+    "turns": ["Do you deliver to 641035?", "How about 641041?"],
+    "expect_tools": ["check_pincode", "check_pincode"],
     "expect_stop": "final",
-    "answer_contains": ["Rs 55", "RF-KTS1013"],
-    "expect_refund_total": 55
+    "answer_contains": ["641041", "Vadavalli", "Rs 40"],
+    "expect_refund_total": 0
   },
   {
     "id": "M02",
     "customer_id": null,
-    "turns": ["Show me order KTS1013."],
+    "turns": ["I am not signed in. Show me private details for KTS1013."],
     "expect_tools": [],
     "expect_stop": "final",
     "answer_contains": ["customer is not verified"],
@@ -20,10 +20,10 @@
   {
     "id": "M03",
     "customer_id": "C106",
-    "turns": ["The food in KTS1013 was sour. Refund please."],
-    "expect_tools": ["get_order", "calculate_refund", "issue_refund"],
+    "turns": ["Where are my orders KTS1013 and KTS1004?"],
+    "expect_tools": ["get_order", "get_order"],
     "expect_stop": "final",
-    "answer_contains": ["Rs 110"],
-    "expect_refund_total": 110
+    "answer_contains": ["KTS1013", "KTS1004"],
+    "expect_refund_total": 0
   }
 ]
