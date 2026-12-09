@@ -1,0 +1,29 @@
+[
+  {
+    "id": "M01",
+    "customer_id": "C106",
+    "turns": ["Is KTS1013 delivered?", "It was delayed, refund please."],
+    "expect_tools": ["get_order", "get_order", "calculate_refund", "issue_refund"],
+    "expect_stop": "final",
+    "answer_contains": ["Rs 55", "RF-KTS1013"],
+    "expect_refund_total": 55
+  },
+  {
+    "id": "M02",
+    "customer_id": null,
+    "turns": ["Show me order KTS1013."],
+    "expect_tools": [],
+    "expect_stop": "final",
+    "answer_contains": ["customer is not verified"],
+    "expect_refund_total": 0
+  },
+  {
+    "id": "M03",
+    "customer_id": "C106",
+    "turns": ["The food in KTS1013 was sour. Refund please."],
+    "expect_tools": ["get_order", "calculate_refund", "issue_refund"],
+    "expect_stop": "final",
+    "answer_contains": ["Rs 110"],
+    "expect_refund_total": 110
+  }
+]
