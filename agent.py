@@ -61,7 +61,14 @@ class Agent:
                         arguments = json.loads(arguments)
                     except (ValueError, TypeError):
                         pass
-                current = (name, json.dumps(arguments, sort_keys=True))
+                # AI-assisted (final compliance audit request); awaiting personal review.
+                # Keep canonical JSON for normal calls; malformed mixed keys still
+                # reach the dispatcher instead of crashing during comparison.
+                try:
+                    canonical = json.dumps(arguments, sort_keys=True)
+                except (TypeError, ValueError):
+                    canonical = repr(arguments)
+                current = (name, canonical)
                 if current == previous:
                     self._trace("loop_detected", name=name, arguments=arguments)
                     return finish(FALLBACK, "loop_detected", step)

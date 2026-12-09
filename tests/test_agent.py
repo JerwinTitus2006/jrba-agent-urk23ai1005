@@ -244,6 +244,16 @@ def test_multiple_calls_in_one_response(toolbox):
     assert [message["role"] for message in model.calls[1]][-3:] == ["assistant", "tool", "tool"]
 
 
+# AI-assisted (final compliance audit request); awaiting personal review.
+def test_agent_handles_mixed_argument_keys(toolbox):
+    call = {"name": "get_order", "arguments": {"order_id": "KTS1013", 1: "extra"}}
+    agent = Agent(ScriptedLLM([{"tool_calls": [call]}, {"content": "done"}]), toolbox, customer_id="C106")
+    result = agent.ask("check")
+    tool_event = next(event for event in agent.trace if event["type"] == "tool")
+    assert result["stop_reason"] == "final"
+    assert tool_event["result"] == {"error": "unexpected argument: 1"}
+
+
 def test_phone_redaction():
     assert agent_utils.redact_phone("Call 9876543210 or 044-2345678") == "Call XXXXXX3210 or 044-2345678"
 
